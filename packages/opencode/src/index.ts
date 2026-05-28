@@ -1,3 +1,8 @@
+// Must be the very first import — installs gVisor pwritev → ESPIPE workaround
+// before any other code touches process.stdout.write. See gvisor-stdout-shim.ts
+// for the full explanation. Side-effect import: the shim runs at module-load.
+import "./gvisor-stdout-shim"
+
 import yargs from "yargs"
 import { hideBin } from "yargs/helpers"
 import { RunCommand } from "./cli/cmd/run"
